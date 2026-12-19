@@ -1,0 +1,45 @@
+{
+  "viewBox": "0 7 172 65",
+  "hubs": {
+    "north-america": {
+      "x": 39,
+      "y": 19.92
+    },
+    "south-america": {
+      "x": 59.5,
+      "y": 48.5
+    },
+    "europe": {
+      "x": 90,
+      "y": 11.26
+    },
+    "north-africa": {
+      "x": 89,
+      "y": 23.38
+    },
+    "west-africa": {
+      "x": 84.5,
+      "y": 34.64
+    },
+    "east-africa": {
+      "x": 104.5,
+      "y": 39.84
+    },
+    "southern-africa": {
+      "x": 99,
+      "y": 54.56
+    },
+    "middle-east": {
+      "x": 110.5,
+      "y": 25.98
+    },
+    "south-asia": {
+      "x": 126,
+      "y": 26.85
+    },
+    "southeast-asia": {
+      "x": 140,
+      "y": 33.77
+    }
+  }
+}

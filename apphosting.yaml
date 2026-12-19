@@ -1,0 +1,45 @@
+# Firebase App Hosting configuration for the Global Roots website (Next.js, server routes included).
+# Deploy: connect this repository in Firebase console > App Hosting, or run `firebase deploy --only apphosting`.
+# Secrets are stored in Cloud Secret Manager, never in this file:
+#   firebase apphosting:secrets:set resendApiKey
+#   firebase apphosting:secrets:set crmWebsiteKey      (the same value as WEBSITE_API_KEY in the CRM backend)
+# After creating a secret, grant the backend access when the CLI asks (or: firebase apphosting:secrets:grantaccess).
+
+runConfig:
+  minInstances: 0        # scales to zero when idle; set 1 to avoid cold starts on the enquiry forms
+  maxInstances: 4
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  # ---- server-only secrets
+  - variable: RESEND_API_KEY
+    secret: resendApiKey
+  - variable: CRM_WEBSITE_KEY
+    secret: crmWebsiteKey
+
+  # ---- server-only settings (fill in, then redeploy)
+  - variable: CRM_API_URL                 # CRM backend base URL, e.g. https://crm-api-xxxxx.a.run.app
+    value: ""
+    availability: [RUNTIME]
+  - variable: RESEND_FROM_EMAIL           # e.g. "Global Roots Website <enquiries@globalrootsagro.com>"
+    value: ""
+    availability: [RUNTIME]
+  - variable: ENQUIRY_EMAIL
+    value: "info@globalrootsagro.com"
+    availability: [RUNTIME]
+  - variable: SUPPLIER_EMAIL
+    value: "info@globalrootsagro.com"
+    availability: [RUNTIME]
+
+  # ---- public values, inlined at build time
+  - variable: NEXT_PUBLIC_SITE_URL        # e.g. https://www.globalrootsagro.com
+    value: ""
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_CONTACT_EMAIL
+    value: "info@globalrootsagro.com"
+    availability: [BUILD, RUNTIME]
+  - variable: NEXT_PUBLIC_WHATSAPP_NUMBER
+    value: ""
+    availability: [BUILD, RUNTIME]
